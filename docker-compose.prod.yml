@@ -1,0 +1,16 @@
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+
+  app:
+    build:
+      context: .
+      target: production
+
+  vite:
+    profiles:
+      - dev   # excluded in production (assets are pre-built)
+
+  nginx:
+    # In prod, assets are already built into /var/www/html/public/build
+    # Nginx serves them statically - no Vite service needed
